@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport configuration for responsive mobile-first framing -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Reception — Rahad Ul Islam Rabby &amp; Shadikunnaher Shatabdy Khan</title>
+
+  <!-- Tailwind CSS via CDN for layout and responsive spacing -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            serifAlt: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF7F2',
+            cardSurface: '#FFFDF9',
+            espresso: '#2C1E1A',
+            chocolate: '#3E2723',
+            cocoa: '#4E342E',
+            sand: '#D7CCC8',
+            gold: '#C8A97E',
+            muted: '#6D5C54',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base styling with smooth tactile motion */
+    :root {
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-tactile: cubic-bezier(0.34, 1.36, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #faf7f2;
+      color: #2c1e1a;
+      overflow-x: hidden;
+    }
+
+    /* Warm ivory ambient background with subtle champagne highlights */
+    .ambient-bg {
+      background-color: #faf7f2;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(200, 169, 126, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(78, 52, 46, 0.08) 0%, transparent 48%),
+        linear-gradient(180deg, #fcfaf6 0%, #f4efe6 100%);
+    }
+
+    /* Envelope stage & 3D perspective */
+    .stage-wrapper {
+      perspective: 1500px;
+      transition: min-height 0.75s var(--ease-out-expo);
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transition: transform 0.75s var(--ease-out-expo), height 0.8s var(--ease-out-expo);
+    }
+
+    /* Closed state geometry */
+    .envelope-scene.is-closed {
+      height: 310px;
+      cursor: pointer;
+    }
+
+    .envelope-scene.is-closed:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    /* Opened state geometry expands smoothly to fit the extracted card */
+    .envelope-scene.is-open {
+      height: auto;
+      cursor: default;
+    }
+
+    /* Back of the rich chocolate brown envelope */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #4e342e 0%, #3e2723 100%);
+      border: 1px solid rgba(200, 169, 126, 0.45);
+      box-shadow:
+        0 24px 48px -16px rgba(44, 30, 26, 0.35),
+        inset 0 1px 0 rgba(200, 169, 126, 0.3);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+      z-index: 1;
+    }
+
+    /* Inner dark cocoa pocket shadow lining */
+    .envelope-pocket-lining {
+      position: absolute;
+      inset: 10px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #2c1e1a 0%, #3e2723 100%);
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .envelope-scene.is-open .envelope-back {
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      pointer-events: none;
+    }
+
+    /* Top triangular flap in rich chocolate brown */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 165px;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.78s var(--ease-out-expo), opacity 0.45s ease 0.25s;
+      z-index: 20;
+    }
+
+    .envelope-flap-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(0 0, 50% 96%, 100% 0);
+      background: linear-gradient(180deg, #563a33 0%, #3e2723 100%);
+      filter: drop-shadow(0 8px 12px rgba(28, 17, 14, 0.25));
+    }
+
+    /* Delicate champagne gold hairline trim along the flap edge */
+    .envelope-flap-trim {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(1.5% 0, 50% 93.5%, 98.5% 0, 96.8% 0, 50% 90.5%, 3.2% 0);
+      background: rgba(200, 169, 126, 0.75);
+      pointer-events: none;
+    }
+
+    .envelope-scene.is-open .envelope-flap {
+      transform: rotateX(-168deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Front lower pocket of the chocolate envelope */
+    .envelope-front-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+
+    .envelope-scene.is-open .envelope-front-pocket {
+      opacity: 0;
+      transform: translateY(34px) scale(0.97);
+    }
+
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 53% 54%, 0 100%);
+      background: linear-gradient(135deg, #4e342e 0%, #3a2420 100%);
+      border-right: 1px solid rgba(200, 169, 126, 0.25);
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(100% 0, 47% 54%, 100% 100%);
+      background: linear-gradient(225deg, #4a312b 0%, #36211d 100%);
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      background: linear-gradient(180deg, #462e29 0%, #331f1b 100%);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Wax seal / clasp with champagne gold monogram */
+    .wax-seal {
+      position: absolute;
+      top: 148px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #dcc29a 0%, #c8a97e 65%, #9f8054 100%);
+      box-shadow:
+        0 10px 22px rgba(24, 14, 12, 0.42),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65),
+        0 0 0 4px rgba(62, 39, 35, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+      transition: transform 0.45s var(--ease-tactile), opacity 0.35s ease;
+    }
+
+    .envelope-scene.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      pointer-events: none;
+    }
+
+    /* Sliding invitation card */
+    .invitation-sheet {
+      position: relative;
+      width: 100%;
+      background: #fffdf9;
+      border-radius: 18px;
+      border: 1px solid rgba(200, 169, 126, 0.45);
+      box-shadow:
+        0 26px 60px -18px rgba(44, 30, 26, 0.22),
+        0 4px 16px -4px rgba(44, 30, 26, 0.08);
+      transition:
+        transform 0.92s var(--ease-out-expo),
+        box-shadow 0.8s var(--ease-out-expo),
+        border-color 0.6s ease;
+    }
+
+    /* Tucked inside envelope when closed */
+    .envelope-scene.is-closed .invitation-sheet {
+      position: absolute;
+      top: 22px;
+      left: 14px;
+      right: 14px;
+      width: auto;
+      height: 268px;
+      overflow: hidden;
+      z-index: 8;
+      transform: translateY(0px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Gently peeks out on hover while closed */
+    .envelope-scene.is-closed:hover .invitation-sheet {
+      transform: translateY(-10px);
+    }
+
+    /* Fully slid out and unfolded into full reading view */
+    .envelope-scene.is-open .invitation-sheet {
+      position: relative;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      z-index: 30;
+      transform: translateY(0);
+      animation: cardSlideOut 0.95s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes cardSlideOut {
+      0% {
+        opacity: 0.94;
+        transform: translateY(58px) scale(0.975);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.003);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Staggered reveal for inner card lines once opened */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .envelope-scene.is-open .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .envelope-scene.is-open .delay-1 { transition-delay: 0.14s; }
+    .envelope-scene.is-open .delay-2 { transition-delay: 0.24s; }
+    .envelope-scene.is-open .delay-3 { transition-delay: 0.34s; }
+    .envelope-scene.is-open .delay-4 { transition-delay: 0.44s; }
+    .envelope-scene.is-open .delay-5 { transition-delay: 0.54s; }
+    .envelope-scene.is-open .delay-6 { transition-delay: 0.64s; }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-scene,
+      .envelope-flap,
+      .envelope-front-pocket,
+      .envelope-back,
+      .wax-seal,
+      .invitation-sheet,
+      .reveal-item {
+        transition-duration: 0.2s !important;
+        animation-duration: 0.2s !important;
+      }
+    }
+  </style>
+</head>
+<body class="ambient-bg font-sans text-espresso antialiased selection:bg-sand/50 selection:text-chocolate">
+  <main class="min-h-screen w-full flex flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+    <!-- Top subtle minimalist prompt -->
+    <header id="top-hint" class="w-full max-w-md text-center mb-5 sm:mb-7 transition-opacity duration-500">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-chocolate font-medium">
+        Wedding Reception Invitation
+      </p>
+      <p id="interaction-hint" class="mt-1.5 text-xs sm:text-[13px] text-muted font-normal">
+        Tap to open invitation
+      </p>
+    </header>
+
+    <!-- Main interactive envelope & sliding card container -->
+    <section
+      id="stage-wrapper"
+      class="stage-wrapper w-full max-w-[440px] flex flex-col items-center"
+      aria-label="Interactive Wedding Reception Envelope"
+    >
+      <div
+        id="envelope-scene"
+        class="envelope-scene is-closed"
+        role="button"
+        tabindex="0"
+        aria-expanded="false"
+        aria-label="Open wedding reception invitation envelope for Rahad Ul Islam Rabby and Shadikunnaher Shatabdy Khan"
+      >
+        <!-- Envelope Back & Inner Pocket Lining -->
+        <div class="envelope-back" aria-hidden="true">
+          <div class="envelope-pocket-lining"></div>
+        </div>
+
+        <!-- Top Opening Flap -->
+        <div class="envelope-flap" aria-hidden="true">
+          <div class="envelope-flap-inner"></div>
+          <div class="envelope-flap-trim"></div>
+        </div>
+
+        <!-- Wax / Gold Monogram Seal -->
+        <div class="wax-seal" aria-hidden="true">
+          <span class="font-display italic text-lg font-semibold tracking-wider text-chocolate select-none">
+            R &amp; S
+          </span>
+        </div>
+
+        <!-- Inner Invitation Card (Slides out upon opening) -->
+        <article id="invitation-card" class="invitation-sheet">
+          <!-- Inner framed card surface -->
+          <div class="relative m-2.5 sm:m-3.5 rounded-[14px] border border-chocolate/20 px-5 py-7 sm:px-8 sm:py-9 bg-cardSurface">
+            <!-- Delicate geometric & champagne gold corner flourishes -->
+            <svg
+              class="w-7 h-7 text-gold absolute top-2.5 left-2.5 pointer-events-none"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22" stroke="currentColor" stroke-width="1.2" />
+              <path d="M6 14C6 9.58172 9.58172 6 14 6" stroke="#3E2723" stroke-width="0.9" stroke-opacity="0.45" />
+              <circle cx="5.5" cy="5.5" r="1.4" fill="currentColor" />
+            </svg>
+
+            <svg
+              class="w-7 h-7 text-gold absolute top-2.5 right-2.5 rotate-90 pointer-events-none"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22" stroke="currentColor" stroke-width="1.2" />
+              <path d="M6 14C6 9.58172 9.58172 6 14 6" stroke="#3E2723" stroke-width="0.9" stroke-opacity="0.45" />
+              <circle cx="5.5" cy="5.5" r="1.4" fill="currentColor" />
+            </svg>
+
+            <svg
+              class="w-7 h-7 text-gold absolute bottom-2.5 left-2.5 -rotate-90 pointer-events-none"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22" stroke="currentColor" stroke-width="1.2" />
+              <path d="M6 14C6 9.58172 9.58172 6 14 6" stroke="#3E2723" stroke-width="0.9" stroke-opacity="0.45" />
+              <circle cx="5.5" cy="5.5" r="1.4" fill="currentColor" />
+            </svg>
+
+            <svg
+              class="w-7 h-7 text-gold absolute bottom-2.5 right-2.5 rotate-180 pointer-events-none"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M2 22V6C2 3.79086 3.79086 2 6 2H22" stroke="currentColor" stroke-width="1.2" />
+              <path d="M6 14C6 9.58172 9.58172 6 14 6" stroke="#3E2723" stroke-width="0.9" stroke-opacity="0.45" />
+              <circle cx="5.5" cy="5.5" r="1.4" fill="currentColor" />
+            </svg>
+
+            <!-- 1. Decorative Bismillah & Religious Header -->
+            <div class="reveal-item delay-1 text-center">
+              <p class="font-display text-lg sm:text-xl text-chocolate tracking-wide leading-none" dir="rtl" lang="ar">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+              </p>
+              <p class="mt-2 font-display italic text-[15px] sm:text-base tracking-wide text-cocoa">
+                By the grace of Almighty Allah
+              </p>
+
+              <!-- Minimalist champagne gold divider -->
+              <div class="flex items-center justify-center gap-2.5 my-3.5" aria-hidden="true">
+                <span class="h-[1px] w-12 bg-gold/60"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-gold"></span>
+                <span class="h-[1px] w-12 bg-gold/60"></span>
+              </div>
+            </div>
+
+            <!-- 2. Opening Request Line -->
+            <div class="reveal-item delay-2 text-center max-w-[330px] mx-auto">
+              <p class="text-[11.5px] sm:text-[12.5px] leading-relaxed text-espresso/90 font-normal">
+                We cordially request the honour of your presence &amp; blessing at the
+              </p>
+              <p class="mt-1 font-display uppercase tracking-[0.22em] text-xs sm:text-[13px] font-semibold text-chocolate">
+                Wedding Reception
+              </p>
+              <p class="text-[11.5px] sm:text-[12.5px] text-muted font-normal mt-0.5">of</p>
+            </div>
+
+            <!-- 3. Groom & Bride Names -->
+            <div class="reveal-item delay-3 text-center mt-5 mb-5">
+              <!-- Groom -->
+              <div>
+                <h1 class="font-display text-[29px] sm:text-[33px] leading-[1.15] font-semibold text-chocolate tracking-tight">
+                  Rahad Ul Islam Rabby
+                </h1>
+                <p class="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
+                  Beloved son of
+                </p>
+                <p class="mt-0.5 font-display text-base sm:text-[17.5px] text-espresso font-medium">
+                  Md Rafiqul Islam &amp; Mst Rabeya Khatun
+                </p>
+              </div>
+
+              <!-- Connector -->
+              <div class="my-3.5 flex items-center justify-center gap-3" aria-hidden="true">
+                <span class="h-[1px] w-9 bg-gold/60"></span>
+                <span class="font-display italic text-xl sm:text-2xl text-gold font-medium">With</span>
+                <span class="h-[1px] w-9 bg-gold/60"></span>
+              </div>
+
+              <!-- Bride -->
+              <div>
+                <h2 class="font-display text-[27px] sm:text-[31px] leading-[1.16] font-semibold text-chocolate tracking-tight">
+                  Shadikunnaher Shatabdy Khan
+                </h2>
+                <p class="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-muted font-medium">
+                  Beloved daughter of
+                </p>
+                <p class="mt-0.5 font-display text-base sm:text-[17.5px] text-espresso font-medium">
+                  Late Md Rejaul Karim Khan &amp; Mst Lily Khatun
+                </p>
+              </div>
+            </div>
+
+            <!-- 4. Date & Time Block -->
+            <div class="reveal-item delay-4 my-6 py-4 px-3 rounded-xl bg-ivory border border-gold/40 text-center">
+              <p class="text-[10px] sm:text-[10.5px] uppercase tracking-[0.26em] text-cocoa font-semibold">
+                INSHA ALLAH ON
+              </p>
+
+              <div class="mt-2.5 flex items-center justify-center divide-x divide-gold/60">
+                <div class="pr-4 sm:pr-5 text-right">
+                  <p class="font-display text-3xl sm:text-[32px] font-semibold text-chocolate leading-none">
+                    26
+                  </p>
+                  <p class="font-display italic text-base sm:text-lg text-espresso leading-tight mt-0.5">
+                    December
+                  </p>
+                  <p class="text-[11px] tracking-[0.2em] text-muted font-medium mt-0.5">
+                    2026
+                  </p>
+                </div>
+
+                <div class="pl-4 sm:pl-5 text-left">
+                  <p class="font-display text-xl sm:text-[22px] font-semibold text-chocolate leading-snug">
+                    Saturday
+                  </p>
+                  <p class="text-xs sm:text-[13px] font-medium text-espresso tracking-wide mt-0.5">
+                    1:00 PM
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Venue Block with Exact Google Maps Link -->
+            <div class="reveal-item delay-5 text-center">
+              <p class="text-[10px] uppercase tracking-[0.24em] text-muted font-medium">
+                Venue
+              </p>
+              <h3 class="mt-1 font-display text-xl sm:text-[23px] font-semibold text-chocolate">
+                Sujanagar Auditorium Hall
+              </h3>
+              <p class="mt-0.5 text-xs sm:text-[13px] text-espresso/85 font-normal">
+                Thana Road, Sujanagar, Pabna
+              </p>
+
+              <a
+                href="https://maps.app.goo.gl/cVR27Sq7FEwXuPP38"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-3.5 inline-flex items-center gap-2 rounded-full bg-chocolate hover:bg-cocoa border border-gold/50 px-4 py-2 text-[11px] font-medium tracking-wider uppercase text-ivory shadow-sm transition-all duration-200"
+              >
+                <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.7 7-11.5a7 7 0 1 0-14 0C5 15.3 12 21 12 21Z" />
+                  <circle cx="12" cy="9.5" r="2.2" />
+                </svg>
+                <span>View on Google Maps</span>
+              </a>
+            </div>
+
+            <!-- 6. RSVP Block -->
+            <div class="reveal-item delay-6 mt-6 pt-5 border-t border-gold/35 text-center">
+              <p class="text-[10px] uppercase tracking-[0.24em] text-muted font-medium">
+                RSVP:
+              </p>
+              <div class="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-[13.5px] font-medium text-chocolate">
+                <a
+                  href="tel:01732654149"
+                  class="hover:text-gold transition-colors underline decoration-gold/60 underline-offset-4"
+                >
+                  01732654149
+                </a>
+                <span class="text-gold" aria-hidden="true">&bull;</span>
+                <a
+                  href="tel:01780560573"
+                  class="hover:text-gold transition-colors underline decoration-gold/60 underline-offset-4"
+                >
+                  01780560573
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Front Pocket of Chocolate Envelope (Visible when closed) -->
+        <div class="envelope-front-pocket" aria-hidden="true">
+          <div class="pocket-left"></div>
+          <div class="pocket-right"></div>
+          <div class="pocket-bottom"></div>
+
+          <!-- Subtle preview label printed in champagne gold on the closed envelope -->
+          <div class="absolute bottom-5 inset-x-0 text-center px-4">
+            <p class="font-display italic text-[17px] text-ivory tracking-wide">
+              Rahad &amp; Shatabdy
+            </p>
+            <p class="text-[10px] uppercase tracking-[0.26em] text-gold mt-0.5 font-medium">
+              26 December 2026
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-open Close Envelope button so guests can replay the animation -->
+      <div
+        id="post-open-controls"
+        class="w-full mt-5 flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-500"
+      >
+        <button
+          id="close-envelope-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-chocolate/25 bg-cardSurface hover:bg-sand/30 hover:border-gold px-4 py-2 text-xs font-medium tracking-wide text-chocolate shadow-sm transition-all cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5" />
+          </svg>
+          <span>Close Envelope</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const scene = document.getElementById('envelope-scene');
+      const hintText = document.getElementById('interaction-hint');
+      const postOpenControls = document.getElementById('post-open-controls');
+      const closeBtn = document.getElementById('close-envelope-btn');
+
+      if (!scene || !closeBtn) return;
+
+      let isOpen = false;
+
+      /**
+       * Opens the envelope flap in 3D and slides out the inner reception card.
+       */
+      function openInvitation() {
+        if (isOpen) return;
+        isOpen = true;
+
+        scene.classList.remove('is-closed');
+        scene.classList.add('is-open');
+        scene.setAttribute('aria-expanded', 'true');
+        scene.setAttribute('role', 'region');
+        scene.removeAttribute('tabindex');
+
+        if (hintText) {
+          hintText.textContent = 'Warmest wishes & blessings on this joyful occasion';
+        }
+
+        if (postOpenControls) {
+          postOpenControls.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+          postOpenControls.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        }
+      }
+
+      /**
+       * Closes the envelope back to its initial state so guests can replay the animation.
+       */
+      function closeInvitation(event) {
+        if (event) {
+          event.stopPropagation();
+        }
+        if (!isOpen) return;
+
+        isOpen = false;
+
+        if (postOpenControls) {
+          postOpenControls.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+          postOpenControls.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        }
+
+        scene.classList.remove('is-open');
+        scene.classList.add('is-closed');
+        scene.setAttribute('aria-expanded', 'false');
+        scene.setAttribute('role', 'button');
+        scene.setAttribute('tabindex', '0');
+
+        if (hintText) {
+          hintText.textContent = 'Tap to open invitation';
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Click / Tap anywhere on the closed envelope to open
+      scene.addEventListener('click', function () {
+        if (!isOpen) {
+          openInvitation();
+        }
+      });
+
+      // Keyboard accessibility (Enter / Space) when focused while closed
+      scene.addEventListener('keydown', function (event) {
+        if (!isOpen && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          openInvitation();
+        }
+      });
+
+      // Close Envelope button handler
+      closeBtn.addEventListener('click', closeInvitation);
+    })();
+  </script>
+</body>
+</html>
